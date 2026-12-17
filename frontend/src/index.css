@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Design tokens
+   Neutral surfaces, one deep-emerald brand accent (from the school seal),
+   a restrained gold highlight, soft layered shadows, and a single easing
+   curve for every animation.
+   ========================================================================= */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system,
+    "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --color-brand-50: #f0fbf5;
+  --color-brand-100: #dcf5e7;
+  --color-brand-200: #bbe9d0;
+  --color-brand-300: #8ad8b0;
+  --color-brand-400: #52bd8a;
+  --color-brand-500: #2ca56b;
+  --color-brand-600: #1b8856;
+  --color-brand-700: #166a45;
+  --color-brand-800: #14553a;
+  --color-brand-900: #114631;
+  --color-brand-950: #07271b;
+
+  --color-gold-300: #f0d878;
+  --color-gold-400: #e5bf45;
+  --color-gold-500: #d4a72c;
+
+  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.04), 0 0 0 1px rgb(16 24 20 / 0.02);
+  --shadow-raise: 0 1px 2px rgb(16 24 20 / 0.04),
+    0 8px 24px -10px rgb(16 24 20 / 0.14);
+  --shadow-pop: 0 2px 4px rgb(16 24 20 / 0.04),
+    0 28px 56px -16px rgb(16 24 20 / 0.22);
+  --shadow-brand: 0 1px 2px rgb(7 39 27 / 0.3),
+    0 8px 20px -6px rgb(22 106 69 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-pop-in: pop-in 0.4s var(--ease-out-expo) both;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-kenburns: kenburns 32s ease-in-out infinite alternate;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.96) translateY(6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(3%, 4%, 0) scale(1.08); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to   { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+  }
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+@layer base {
+  :root {
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    background: #fafafa;
+    color: #18181b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.022em; }
+  p { text-wrap: pretty; }
+
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand-400) 32%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Refined, unobtrusive scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: #d4d4d8 transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d8; border-radius: 999px;
+    border: 3px solid transparent; background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; background-clip: content-box; border: 3px solid transparent; }
+}
+
+/* =========================================================================
+   Surfaces and effects
+   ========================================================================= */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-card;
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-card transition duration-300 ease-out-expo;
+  }
+  .card-interactive:hover {
+    @apply -translate-y-0.5 border-zinc-300/80 shadow-raise;
+  }
+
+  /* Glass: only for floating chrome (nav, overlays), never for content */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 1px 2px rgb(16 24 20 / 0.06);
+  }
+
+  .bg-page {
+    background:
+      radial-gradient(1200px 520px at 50% -8%, rgb(44 165 107 / 0.08), transparent 70%),
+      #fafafa;
+  }
+
+  /* Faint engineering-paper grid that fades out toward the edges */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(24 24 27 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(24 24 27 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+
+  /* Cursor-following highlight on interactive cards (set by <Spotlight>) */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(44 165 107 / 0.12),
+      transparent 60%
+    );
+  }
+  .spotlight:hover::before { opacity: 1; }
+
+  .skeleton {
+    border-radius: 0.75rem;
+    background: linear-gradient(100deg, #f4f4f5 30%, #e9e9ec 50%, #f4f4f5 70%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.14em] text-zinc-500;
+  }
+}
+
+/* =========================================================================
+   Legacy hooks (kept so nothing that referenced them breaks)
+   ========================================================================= */
+@keyframes landingFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.landing-reveal { animation: landingFadeUp 0.75s ease-out both; }
+.division-card  { animation: landingFadeUp 0.65s ease-out both; }
+.division-card:nth-child(2) { animation-delay: 120ms; }
+
+/* =========================================================================
+   Motion preferences
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+@keyframes hicTourFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hicTourRise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.animate-tour-fade { animation: hicTourFade .2s ease-out both; }
+.animate-tour-rise { animation: hicTourRise .28s cubic-bezier(.2,.8,.2,1) both; }

@@ -1,0 +1,256 @@
+from django.urls import path
+
+from .views import (
+    AdminCourseListView,
+    AdminCourseDetailView,
+    AdminDepartmentListCreateView,
+    AdminDepartmentDetailView,
+    AdminLoginView,
+    AdminTeacherArchiveView,
+    AdminTeacherDetailView,
+    AdminTeacherListCreateView,
+    AdminTokenRefreshView,
+    AdminProfileView,
+    AdminLogoutView,
+    StudentDuplicateCheckView,
+    StudentEvaluationSetupView,
+    StudentEvaluationSubmitView,
+    StudentIDVerifyView,
+    StudentSuggestionSubmitView,
+    AdminDashboardSummaryView,
+    AdminStudentBulkCreateView,
+    AdminStudentListCreateView,
+    AdminStudentDetailView,
+    AdminStudentArchiveView,
+    AdminStudentRestoreView,
+    AdminEvaluationPeriodListCreateView,
+    AdminEvaluationPeriodDetailView,
+    AdminEvaluationPeriodOpenView,
+    AdminEvaluationPeriodCloseView,
+    AdminQuestionnaireView,
+    AdminQuestionnaireSectionCreateView,
+    AdminQuestionnaireSectionDetailView,
+    AdminQuestionnaireQuestionCreateView,
+    AdminQuestionnaireQuestionDetailView,
+    AdminQuestionnaireQuestionToggleView,
+    AdminQuestionnaireSectionReorderView,
+    AdminQuestionnaireQuestionReorderView,
+    AdminQuestionnaireApplyBothView,
+    AdminEvaluationResultsView,
+    AdminEvaluationDetailView,
+    AdminEvaluationListView,
+    AdminInstitutionalReportsView,
+    AdminSuggestionListView,
+    AdminSuggestionDetailView,
+    AdminPasswordChangeView,
+)
+
+urlpatterns = [
+    # Administrator authentication
+    path("auth/login/", AdminLoginView.as_view(), name="admin-login"),
+    path("auth/refresh/", AdminTokenRefreshView.as_view(), name="admin-token-refresh"),
+    path("auth/me/", AdminProfileView.as_view(), name="admin-profile"),
+    path("auth/logout/", AdminLogoutView.as_view(), name="admin-logout"),
+
+    # Public student evaluation
+    path(
+        "student/evaluation/setup/",
+        StudentEvaluationSetupView.as_view(),
+        name="student-evaluation-setup",
+    ),
+    path(
+        "student/evaluation/submit/",
+        StudentEvaluationSubmitView.as_view(),
+        name="student-evaluation-submit",
+    ),
+    path(
+        "student/verify-id/",
+        StudentIDVerifyView.as_view(),
+        name="student-verify-id",
+    ),
+    path(
+        "student/suggestions/submit/",
+        StudentSuggestionSubmitView.as_view(),
+        name="student-suggestion-submit",
+    ),
+    path(
+        "student/evaluation/check-duplicate/",
+        StudentDuplicateCheckView.as_view(),
+        name="student-evaluation-check-duplicate",
+    ),
+
+    # Administrator teacher management
+    path(
+        "admin/teachers/",
+        AdminTeacherListCreateView.as_view(),
+        name="admin-teacher-list-create",
+    ),
+    path(
+        "admin/teachers/<int:pk>/",
+        AdminTeacherDetailView.as_view(),
+        name="admin-teacher-detail",
+    ),
+    path(
+        "admin/teachers/<int:pk>/archive/",
+        AdminTeacherArchiveView.as_view(),
+        name="admin-teacher-archive",
+    ),
+    # Administrator course management
+    path(
+        "admin/courses/",
+        AdminCourseListView.as_view(),
+        name="admin-course-list",
+    ),
+    path(
+        "admin/courses/<int:pk>/",
+        AdminCourseDetailView.as_view(),
+        name="admin-course-detail",
+    ),
+
+    # Administrator department management
+    path(
+        "admin/departments/",
+        AdminDepartmentListCreateView.as_view(),
+        name="admin-department-list-create",
+    ),
+    path(
+        "admin/departments/<int:pk>/",
+        AdminDepartmentDetailView.as_view(),
+        name="admin-department-detail",
+    ),
+    path(
+        "admin/dashboard/summary/",
+        AdminDashboardSummaryView.as_view(),
+        name="admin-dashboard-summary",
+    ),
+        # Administrator student management
+    path(
+        "admin/students/",
+        AdminStudentListCreateView.as_view(),
+        name="admin-student-list-create",
+    ),
+    path(
+        "admin/students/bulk/",
+        AdminStudentBulkCreateView.as_view(),
+        name="admin-student-bulk-create",
+    ),
+    path(
+        "admin/students/<int:pk>/",
+        AdminStudentDetailView.as_view(),
+        name="admin-student-detail",
+    ),
+    path(
+        "admin/students/<int:pk>/archive/",
+        AdminStudentArchiveView.as_view(),
+        name="admin-student-archive",
+    ),
+    path(
+        "admin/students/<int:pk>/restore/",
+        AdminStudentRestoreView.as_view(),
+        name="admin-student-restore",
+    ),
+        # Administrator evaluation periods
+    path(
+        "admin/periods/",
+        AdminEvaluationPeriodListCreateView.as_view(),
+        name="admin-period-list-create",
+    ),
+    path(
+        "admin/periods/<int:pk>/",
+        AdminEvaluationPeriodDetailView.as_view(),
+        name="admin-period-detail",
+    ),
+    path(
+        "admin/periods/<int:pk>/open/",
+        AdminEvaluationPeriodOpenView.as_view(),
+        name="admin-period-open",
+    ),
+    path(
+        "admin/periods/<int:pk>/close/",
+        AdminEvaluationPeriodCloseView.as_view(),
+        name="admin-period-close",
+    ),
+        # Administrator questionnaire management
+    path(
+        "admin/questionnaire/",
+        AdminQuestionnaireView.as_view(),
+        name="admin-questionnaire",
+    ),
+    path(
+        "admin/questionnaire/sections/",
+        AdminQuestionnaireSectionCreateView.as_view(),
+        name="admin-questionnaire-section-create",
+    ),
+    path(
+        "admin/questionnaire/sections/reorder/",
+        AdminQuestionnaireSectionReorderView.as_view(),
+        name="admin-questionnaire-section-reorder",
+    ),
+    path(
+        "admin/questionnaire/sections/<int:pk>/",
+        AdminQuestionnaireSectionDetailView.as_view(),
+        name="admin-questionnaire-section-detail",
+    ),
+    path(
+        "admin/questionnaire/questions/",
+        AdminQuestionnaireQuestionCreateView.as_view(),
+        name="admin-questionnaire-question-create",
+    ),
+    path(
+        "admin/questionnaire/questions/reorder/",
+        AdminQuestionnaireQuestionReorderView.as_view(),
+        name="admin-questionnaire-question-reorder",
+    ),
+    path(
+        "admin/questionnaire/questions/<int:pk>/",
+        AdminQuestionnaireQuestionDetailView.as_view(),
+        name="admin-questionnaire-question-detail",
+    ),
+    path(
+        "admin/questionnaire/questions/<int:pk>/toggle/",
+        AdminQuestionnaireQuestionToggleView.as_view(),
+        name="admin-questionnaire-question-toggle",
+    ),
+    path(
+        "admin/questionnaire/apply-both/",
+        AdminQuestionnaireApplyBothView.as_view(),
+        name="admin-questionnaire-apply-both",
+    ),
+    path(
+        "admin/evaluation-results/",
+        AdminEvaluationResultsView.as_view(),
+        name="admin-evaluation-results",
+    ),
+    path(
+        "admin/evaluations/<int:pk>/",
+        AdminEvaluationDetailView.as_view(),
+        name="admin-evaluation-detail",
+    ),
+    path(
+        "admin/evaluations/",
+        AdminEvaluationListView.as_view(),
+        name="admin-evaluation-list",
+    ),
+    # Institutional reports
+    path(
+        "admin/reports/institutional/",
+        AdminInstitutionalReportsView.as_view(),
+        name="admin-institutional-reports",
+    ),
+    # Administrator suggestion management
+    path(
+        "admin/suggestions/",
+        AdminSuggestionListView.as_view(),
+        name="admin-suggestion-list",
+    ),
+    path(
+        "admin/suggestions/<int:pk>/",
+        AdminSuggestionDetailView.as_view(),
+        name="admin-suggestion-detail",
+    ),
+    path(
+        "auth/change-password/",
+        AdminPasswordChangeView.as_view(),
+        name="admin-change-password",
+    ),
+]

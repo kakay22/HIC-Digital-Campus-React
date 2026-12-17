@@ -1,0 +1,25 @@
+# /etc/systemd/system/hic.service
+# Runs Django (HTTP + WebSocket) with Daphne, restarted automatically.
+#   sudo cp deploy/hic.service /etc/systemd/system/hic.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now hic
+[Unit]
+Description=HIC Digital Campus (Daphne)
+After=network.target
+
+[Service]
+User=hic
+Group=hic
+WorkingDirectory=/srv/hic/backend
+EnvironmentFile=/srv/hic/backend/.env
+ExecStart=/srv/hic/backend/venv/bin/daphne -b 127.0.0.1 -p 8000 --proxy-headers config.asgi:application
+Restart=on-failure
+RestartSec=3
+
+# Sandboxing
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/hic/backend /var/lib/hic
+
+[Install]
+WantedBy=multi-user.target

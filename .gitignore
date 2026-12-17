@@ -1,0 +1,43 @@
+﻿# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+ENV/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Private applicant uploads and user files
+private_uploads/
+media/
+
+# Django generated files
+staticfiles/
+*.log
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Git and editor files
+.git/
+.vscode/
+.idea/
+.DS_Store
+
+# Credentials and private keys
+*.pem
+*.key
+service-account*.json
